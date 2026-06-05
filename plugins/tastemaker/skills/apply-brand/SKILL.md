@@ -37,28 +37,38 @@ color palette, typography, icon set, logo URL, positioning statement, and the
 brand's style rules. Read it before changing any files so the result actually
 matches the brand.
 
-For ready-to-merge tokens, read the brand's token resources:
-- **`brand://{slug}/tokens.css`** — neutral CSS custom properties
-  (`:root { --color-...: ... }`). Works in any stack; the safest default.
-- **`brand://{slug}/tailwind`** — Tailwind theme tokens, for Tailwind projects.
+TasteMaker renders ready-to-merge tokens **per framework**. Call
+**`list_token_targets`** to see what's available, then read
+**`brand://{slug}/tokens/{target}`** for the right one. Targets include:
+- **`css`** — neutral CSS custom properties (`--brand-*` + semantic `--color-*`).
+  Works in any stack; the safe default.
+- **`tailwind`** — Tailwind v4 `@theme` block. (`tailwind-v3` for v3 `theme.extend`.)
+- **`shadcn`** — shadcn/ui `:root` semantic variables.
+- **`radix`** — Radix Themes accent-scale override (`--accent-9`) + `<Theme>` props.
+- **`dtcg`** — a **W3C DTCG** design-tokens JSON. This is the canonical file and
+  the **bring-your-own** payload: if the project's stack isn't listed above, read
+  `dtcg` and translate it into the project's convention.
 
 ## 3. Detect the project's styling stack, then apply
 
-Inspect the repo before writing anything, and adapt to what's there rather than
-imposing a new system:
+Inspect the repo before writing anything, pick the matching `target`, and adapt
+to what's there rather than imposing a new system:
 
-- **Tailwind** (`tailwind.config.*` or `@theme` in CSS) → merge the
-  `brand://{slug}/tailwind` tokens into the theme; map brand colors/fonts to the
-  project's token names.
-- **Plain CSS / CSS Modules / vanilla** → add the `tokens.css` custom properties
-  to the global stylesheet and reference the variables.
-- **CSS-in-JS, Radix, shadcn/ui, MUI, Chakra, etc.** → translate the
-  `tokens.css` variables into that system's theme/token convention (e.g. a theme
-  object, Radix accent scale, or shadcn `:root`/`.dark` vars). Preserve the
-  project's existing structure; only swap in the brand's values.
+- **Tailwind** → `tailwind.config.*` with `theme.extend` ⇒ `tailwind-v3`;
+  `@import "tailwindcss"` + `@theme` in CSS ⇒ `tailwind`. Merge into the theme.
+- **shadcn/ui** (`components.json` + `--primary`/`--foreground` in globals) ⇒
+  read `shadcn` and merge into the `:root` block of `globals.css`.
+- **Radix Themes** (`@radix-ui/themes`) ⇒ read `radix`; apply the `--accent-9`
+  override after `@radix-ui/themes/styles.css`. (Radix **Primitives** only ⇒ use
+  `css` or `tailwind`.)
+- **Plain CSS / CSS Modules / vanilla** ⇒ read `css` and add the custom
+  properties to the global stylesheet.
+- **Anything else** (CSS-in-JS, MUI, Chakra, SCSS, …) ⇒ read **`dtcg`** and
+  translate it into that system's token convention, preserving its naming.
 
-Prefer the **`apply_brand_kit`** MCP prompt when available — it packages the
-brand and instructs the agent to apply it without trampling existing styles.
+Prefer the **`apply_brand_kit`** MCP prompt when available — pass `target` if you
+already know the stack (or let it default to `auto`); it runs this whole flow and
+applies the brand without trampling existing styles.
 
 ## 4. Show your work
 
