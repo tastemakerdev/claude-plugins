@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "tastemakerdev",
+  "owner": {
+    "name": "TasteMaker",
+    "email": "support@tastemakerdev.com"
+  },
+  "description": "Official TasteMaker plugins for Claude Code — pull your brand kit and apply it to your project.",
+  "version": "1.0.0",
+  "plugins": [
+    {
+      "name": "tastemaker",
+      "source": "./plugins/tastemaker",
+      "description": "Pull your TasteMaker brand kit (colors, typography, logo, design tokens) into Claude Code over the TasteMaker MCP, and apply it to the project you're working in.",
+      "version": "1.0.0",
+      "author": {
+        "name": "TasteMaker",
+        "url": "https://tastemakerdev.com"
+      },
+      "keywords": ["brand", "design-system", "design-tokens", "css", "tailwind", "tastemaker"]
+    }
+  ]
+}

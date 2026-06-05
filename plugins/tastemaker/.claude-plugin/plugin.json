@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "tastemaker",
+  "displayName": "TasteMaker Brand Kit",
+  "version": "1.0.0",
+  "description": "Pull your TasteMaker brand kit (colors, typography, logo, design tokens) into Claude Code over the TasteMaker MCP and apply it to your project. Read-only; connects via OAuth.",
+  "author": {
+    "name": "TasteMaker",
+    "url": "https://tastemakerdev.com"
+  },
+  "homepage": "https://tastemakerdev.com/docs/mcp",
+  "repository": "https://github.com/tastemakerdev/claude-plugins",
+  "license": "MIT",
+  "keywords": ["brand", "design-system", "design-tokens", "css", "tailwind", "tastemaker"]
+}
